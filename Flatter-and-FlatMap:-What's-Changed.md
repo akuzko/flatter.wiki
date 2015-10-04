@@ -29,6 +29,10 @@ The only built-in extension is the `Flatter::Mapping::Scribe` extension, which p
 
 Nested traits lead to extra complication of the code and were not really used. One can always mix several traits when needed.
 
+## No `owner` and `host` methods
+
+`owner` and `host` methods represented 'main' mapper for a trait and a 'mounter' mapper for inner mapper. They were used mostly internally, but nevertheless it was easy to confuse one and another. In `Flatter` there is only `mounter` method, which returns mapper that mounted `self`, no matter whether `self` is trait or not.
+
 ## No suffixes
 
 There are no suffixes for mappings in `Flatter`. They were used as workaround for handling limited collections. Instead, it's planned to add native collections support in the next version of `Flatter`.
@@ -48,7 +52,7 @@ MapperA
 ```
 
 Mappers are processed (validated and saved) from top to bottom. Let's have initialized
-`a = MapperA.new(a, :trait_a2, :trait_a1)`. Please note traits order, since it is very important: `:trait_a2` goes first, so it's callbacks and mountings will go first. So if we call `a.save`, we will have following execution order (suppose, we have defined callbacks for all traits and mappers):
+`a = MapperA.new(a, :trait_a2, :trait_a1)`. Please note traits order, it is very important: `:trait_a2` goes first, so it's callbacks and mountings will go first too. So if we call `a.save`, we will have following execution order (suppose, we have defined callbacks for all traits and mappers):
 
 ```
 trait_a2.before_save
