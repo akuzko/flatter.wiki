@@ -25,9 +25,13 @@ end
 
 The only built-in extension is the `Flatter::Mapping::Scribe` extension, which provides `:reader` and `:writer` options when mapping attributes.
 
-## No more nested traits
+## No nested traits
 
 Nested traits lead to extra complication of the code and were not really used. One can always mix several traits when needed.
+
+## No suffixes
+
+There are no suffixes for mappings in `Flatter`. They were used as workaround for handling limited collections. Instead, it's planned to add native collections support in the next version of `Flatter`.
 
 ## Well-defined processing and callbacks order
 
